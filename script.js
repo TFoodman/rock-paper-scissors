@@ -14,6 +14,7 @@ function getHumanChoice() {
 }
 
 function playRound(computerChoice, humanChoice) {
+
     if (computerChoice === "rock") {
 
         if (humanChoice === "rock") {
@@ -52,10 +53,29 @@ function playRound(computerChoice, humanChoice) {
 
     }
     return;
+
 }
 
-const computerChoice = getComputerChoice();
-const humanChoice = getHumanChoice().toLowerCase();
+function playGame(games) {
+    let computerChoice;
+    let humanChoice;
+    
+    for (let i = 0; i < games; i++) {
+        computerChoice = getComputerChoice();
+        humanChoice = getHumanChoice().toLowerCase();
+        playRound(computerChoice, humanChoice);
+    }
+
+    if (computerScore > humanScore) {
+        console.log(`Computer wins, ${computerScore} to ${humanScore}!`);
+    } else if (humanScore > computerScore) {
+        console.log(`Human wins, ${humanScore} to ${computerScore}!`);
+    } else {
+        console.log(`Tie game, ${humanScore} points each.`);
+    }
+}
 
 let computerScore = 0;
 let humanScore = 0;
+
+playGame(5);
